@@ -14,3 +14,11 @@ build
 .env
 npm-debug.log
 .idea
+
+# playwright
+test-results/
+playwright-report/
+
+# mock-api temp files
+mock-api/*.png
+mock-api/verify.js
