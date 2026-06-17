@@ -5,6 +5,7 @@
   "devDependencies": {
     "concurrently": "^10.0.3",
     "cross-env": "^5.1.4",
+    "kill-port": "^2.0.1",
     "playwright": "^1.61.0",
     "react-scripts": "^5.0.1"
   },
@@ -26,6 +27,7 @@
   },
   "scripts": {
     "start": "cross-env PORT=4100 react-scripts start",
+    "prestart:servers": "kill-port 3001 4100 || true",
     "start:servers": "concurrently \"node mock-api/server.js\" \"cross-env PORT=4100 react-scripts start\"",
     "build": "react-scripts build",
     "test": "cross-env PORT=4100 react-scripts test --env=jsdom",
